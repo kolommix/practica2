@@ -1,71 +1,375 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Городской квартал — практика</title>
-  <style>
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #eef2f7;
-      color: #1f2933;
-      margin: 0;
-      padding: 48px 20px;
-    }
-    .box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #fff;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(31, 41, 51, 0.12);
-      padding: 32px 36px;
-    }
-    h1 {
-      font-size: 26px;
-      margin: 0 0 8px;
-    }
-    p {
-      color: #52606d;
-      margin: 0 0 24px;
-    }
-    ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-    li {
-      margin-bottom: 12px;
-    }
-    a {
-      display: block;
-      padding: 14px 18px;
-      border-radius: 10px;
-      background: #e8f0fe;
-      color: #1f6feb;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover {
-      background: #d3e2fd;
-    }
-    span {
-      display: block;
-      font-weight: 400;
-      font-size: 13px;
-      color: #7b8794;
-      margin-top: 2px;
-    }
-  </style>
+  <title>Городской квартал — платформа для девелопера</title>
+  <meta name="description" content="Каталог недвижимости для девелопера: объекты, корпуса, квартиры и статусы продаж.">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var accent = localStorage.getItem("accent");
+      document.documentElement.setAttribute("data-theme", saved || system);
+      if (accent) {
+        document.documentElement.style.setProperty("--accent", accent);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
 </head>
 <body>
-  <div class="box">
-    <h1>Платформа для девелопера</h1>
-    <p>Учебный проект. Работы по дням практики.</p>
-    <ul>
-      <li><a href="day1/index.html">День 1 — текстовая страница и стилизация<span>заголовки, списки, цитата, abbr, mark, список определений</span></a></li>
-      <li><a href="day2/index.html">День 2 — форма обратной связи<span>fieldset, валидация, разные типы полей</span></a></li>
-      <li><a href="day3/index.html">День 3 — библиотека функций обработки данных<span>каталог, фильтры, сортировка, статистика</span></a></li>
-    </ul>
-  </div>
+  <a class="skip" href="#main">Перейти к основному контенту</a>
+
+  <header class="header">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">ГК</span>
+      <span class="brand-name">Городской квартал</span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav-link" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#about">О проекте</a>
+      <a class="nav-link" href="#faq">Вопросы</a>
+      <a class="nav-link" href="#contact">Контакты</a>
+    </nav>
+
+    <div class="tools">
+      <label class="color" title="Акцентный цвет">
+        <span class="color-label">Цвет</span>
+        <input type="color" id="accent" value="#1f6feb" aria-label="Акцентный цвет сайта">
+      </label>
+      <button class="btn ghost" id="themeBtn" type="button" aria-label="Сменить тему" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">Платформа для застройщика</p>
+        <h1>Все квартиры и продажи <span class="accent-text">в одном окне</span></h1>
+        <p class="lead">Объекты, корпуса, квартиры и статусы сделок. Менеджер видит, что свободно, что забронировано и что уже продано, без выгрузок в таблицы.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#catalog">Смотреть каталог</a>
+          <button class="btn ghost" type="button" data-open-modal>Оставить заявку</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-stat"><span>Корпусов</span><b>12</b></div>
+        <div class="hero-stat"><span>Квартир</span><b>1840</b></div>
+        <div class="hero-stat"><span>Старт продаж</span><b>2026</b></div>
+      </div>
+    </section>
+
+    <section class="section" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">Каталог недвижимости</h2>
+        <p class="section-note">Квартиры, апартаменты, кладовки и машиноместа.</p>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <label class="field search-field">
+            <span>Поиск по названию</span>
+            <input id="search" type="search" placeholder="Например, 2-комн." autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Категория</span>
+            <select id="category">
+              <option value="all">Все категории</option>
+              <option value="Квартиры">Квартиры</option>
+              <option value="Апартаменты">Апартаменты</option>
+              <option value="Помещения">Помещения</option>
+              <option value="Машиноместа">Машиноместа</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Цена от</span>
+            <input id="from" type="number" placeholder="0" min="0">
+          </label>
+          <label class="field">
+            <span>Цена до</span>
+            <input id="to" type="number" placeholder="99999999" min="0">
+          </label>
+        </div>
+
+        <div class="row row-actions">
+          <button class="chip" id="onlyStock" type="button" aria-pressed="false">Только в наличии</button>
+          <button class="chip" id="sortPrice" type="button">Цена ↑</button>
+          <button class="chip" id="sortPriceDown" type="button">Цена ↓</button>
+          <button class="chip" id="sortRating" type="button">По рейтингу</button>
+          <button class="chip" id="sortName" type="button">По названию</button>
+          <button class="chip" id="reset" type="button">Сбросить</button>
+        </div>
+
+        <div class="row row-actions">
+          <label class="field field-inline">
+            <span>Скидка, %</span>
+            <input id="discount" type="number" min="1" max="99" placeholder="10">
+          </label>
+          <button class="btn" id="applyDiscount" type="button">Применить скидку</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats" aria-live="polite"></div>
+
+      <div class="grid" id="grid" aria-busy="false"></div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="section-head">
+        <h2 id="aboutTitle">Как устроена платформа</h2>
+        <p class="section-note">Коротко о том, зачем нужен сервис и что он умеет.</p>
+      </div>
+
+      <article class="article">
+        <header class="article-head">
+          <h3>Один источник данных вместо десяти таблиц</h3>
+          <div class="meta">
+            <div class="author">Автор: Коломытцев Иван</div>
+            <time datetime="2026-12-01">1 декабря 2026</time>
+            <span class="read">Чтение: <b>4 минуты</b></span>
+          </div>
+        </header>
+
+        <p class="lead">Сервис для застройщика: объекты, корпуса, квартиры и статусы продаж в одном окне. Вместо десятка таблиц сотрудник открывает одну страницу и видит, что свободно, что забронировано и что уже продано.</p>
+
+        <hr>
+
+        <div class="article-body">
+          <h4>Что есть в системе</h4>
+          <ul class="list">
+            <li><b>Объекты</b> — жилые комплексы и отдельные дома с адресом и сроком сдачи.</li>
+            <li><b>Корпуса</b> — очереди внутри объекта, у каждой свой номер и готовность.</li>
+            <li><b>Квартиры</b> — площадь, комнатность, этаж, цена и планировка.</li>
+            <li><b>Статусы</b> — свободно, бронь, продано, и кто отвечает за сделку.</li>
+          </ul>
+
+          <h5>Фильтры и поиск</h5>
+          <p>Отбор идёт по объекту, корпусу, числу комнат и цене. Менеджер сохраняет набор фильтров и отправляет клиенту ссылку с готовой подборкой.</p>
+
+          <hr>
+
+          <h4>Факты о проекте</h4>
+          <ol>
+            <li>Первый объект загружен в систему за <mark>две недели</mark> до старта продаж.</li>
+            <li>Отчёт по продажам формируется за пару секунд, а не за вечер в таблицах.</li>
+            <li>Данные о брони сразу видит и отдел продаж, и руководитель.</li>
+          </ol>
+
+          <blockquote>
+            «Квартиру продаёт не реклама, а понятная информация о ней».
+            <cite>Отдел продаж застройщика</cite>
+          </blockquote>
+
+          <p>Платформа работает в браузере, отдельно ставить ничего не нужно. Данные выгружаются в <abbr title="Формат таблиц для Excel">XLSX</abbr> и в <abbr title="Portable Document Format, формат документов">PDF</abbr> для отчётности.</p>
+
+          <hr>
+
+          <h4>Коротко о квартале</h4>
+          <dl class="facts">
+            <dt>Корпусов</dt>
+            <dd>12</dd>
+            <dt>Квартир</dt>
+            <dd>1840</dd>
+            <dt>Старт продаж</dt>
+            <dd>2026 год</dd>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faqTitle">
+      <div class="section-head">
+        <h2 id="faqTitle">Частые вопросы</h2>
+        <p class="section-note">Нажмите на вопрос, чтобы раскрыть ответ.</p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="acc-item">
+          <h3 class="acc-heading">
+            <button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc1" id="accBtn1">
+              Как забронировать квартиру?
+            </button>
+          </h3>
+          <div class="acc-panel" id="acc1" role="region" aria-labelledby="accBtn1" hidden>
+            <p>Выберите квартиру в каталоге, нажмите «Забронировать» и оставьте контакты. Бронь держится двое суток, после этого статус возвращается в «свободно».</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <h3 class="acc-heading">
+            <button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc2" id="accBtn2">
+              Что значит «в наличии»?
+            </button>
+          </h3>
+          <div class="acc-panel" id="acc2" role="region" aria-labelledby="accBtn2" hidden>
+            <p>Это позиция, которую можно купить прямо сейчас. Если написано «Продано», квартира уже с договором, но может освободиться, если сделка не состоится.</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <h3 class="acc-heading">
+            <button class="acc-btn" type="button" aria-expanded="false" aria-controls="acc3" id="accBtn3">
+              Как считается скидка?
+            </button>
+          </h3>
+          <div class="acc-panel" id="acc3" role="region" aria-labelledby="accBtn3" hidden>
+            <p>Скидка применяется к цене каждой позиции в каталоге. Процент вводится в поле над кнопкой, результат сразу виден в карточках и в статистике.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="section-head">
+        <h2 id="reviewsTitle">Отзывы клиентов</h2>
+        <p class="section-note">Переключайте вкладки стрелками на клавиатуре.</p>
+      </div>
+
+      <div class="tabs">
+        <div class="tabs-list" role="tablist" aria-label="Отзывы">
+          <button class="tab" role="tab" id="tab1" aria-controls="panel1" aria-selected="true" tabindex="0">Дмитрий</button>
+          <button class="tab" role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">Анна</button>
+          <button class="tab" role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1">Сергей</button>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel1" aria-labelledby="tab1" tabindex="0">
+          <p>Выбирал квартиру по фильтру «только в наличии» и цене до восьми миллионов. За пять минут нашёл два варианта, менеджер перезвонил в тот же день.</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel2" aria-labelledby="tab2" tabindex="0" hidden>
+          <p>Понравилось, что статусы честные. Пока смотрела, одну квартиру забрали, и это сразу было видно, не пришлось звонить и уточнять.</p>
+        </div>
+        <div class="tab-panel" role="tabpanel" id="panel3" aria-labelledby="tab3" tabindex="0" hidden>
+          <p>Брал машиноместо. Отдельно удобно, что кладовки и машиноместа ищутся в том же каталоге, а не в отдельном файле.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contactTitle">
+      <div class="section-head">
+        <h2 id="contactTitle">Обратная связь</h2>
+        <p class="section-note">Оставьте обращение, и менеджер свяжется с вами в течение дня.</p>
+      </div>
+
+      <form class="form" id="contactForm" novalidate>
+        <fieldset class="group">
+          <legend>Личные данные</legend>
+
+          <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" name="name" type="text" placeholder="Иван Иванов" minlength="2" required>
+            <p class="error" id="nameError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Электронная почта</label>
+            <input id="email" name="email" type="email" placeholder="mail@example.ru" required>
+            <p class="error" id="emailError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" pattern="\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}" required>
+            <p class="error" id="phoneError" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Обращение</legend>
+
+          <div class="field">
+            <label for="subject">Тема</label>
+            <input id="subject" name="subject" type="text" placeholder="Подбор квартиры в первом корпусе" required>
+          </div>
+
+          <div class="field">
+            <label for="category">Категория</label>
+            <select id="categoryForm" name="category" required>
+              <option value="" disabled selected>Выберите категорию</option>
+              <option value="question">Вопрос</option>
+              <option value="offer">Предложение</option>
+              <option value="claim">Жалоба</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Текст сообщения</label>
+            <textarea id="message" name="message" rows="5" placeholder="Опишите ситуацию подробнее" minlength="20" required></textarea>
+            <p class="error" id="messageError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="file">Прикрепить файл</label>
+            <input id="file" name="file" type="file" accept=".pdf,.jpg,.png">
+          </div>
+
+          <div class="field">
+            <span class="label">Способ связи</span>
+            <div class="row">
+              <label class="inline"><input type="radio" name="contact" value="email" checked> Почта</label>
+              <label class="inline"><input type="radio" name="contact" value="phone"> Телефон</label>
+              <label class="inline"><input type="radio" name="contact" value="messenger"> Мессенджер</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="inline">
+              <input type="checkbox" name="agree" id="agree" required>
+              Я принимаю условия обработки данных
+            </label>
+            <p class="error" id="agreeError" role="alert"></p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn" type="submit">Отправить</button>
+          <button class="btn ghost" type="reset">Очистить форму</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026. Городской квартал. Учебный проект.</p>
+    <p class="footer-note">HTML, CSS и JavaScript без фреймворков.</p>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <form method="dialog" class="modal-inner" id="modalForm">
+      <h2 id="modalTitle">Заявка на просмотр</h2>
+      <p class="modal-note">Оставьте номер, и мы запишем вас на удобное время.</p>
+      <label class="field">
+        <span>Имя</span>
+        <input type="text" id="modalName" name="modalName" placeholder="Иван" required>
+        <p class="error" id="modalNameError" role="alert"></p>
+      </label>
+      <label class="field">
+        <span>Телефон</span>
+        <input type="tel" id="modalPhone" name="modalPhone" placeholder="+7 (999) 123-45-67" required>
+        <p class="error" id="modalPhoneError" role="alert"></p>
+      </label>
+      <div class="modal-actions">
+        <button class="btn" type="submit" value="send">Отправить</button>
+        <button class="btn ghost" type="button" data-close-modal>Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/data.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
