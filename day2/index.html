@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Обратная связь — Городской квартал</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>Городской квартал</h1>
+      <p class="sub">Оставьте обращение, и менеджер отдела продаж свяжется с вами в течение дня.</p>
+    </header>
+
+    <form class="form" action="#" method="post" enctype="multipart/form-data">
+      <fieldset class="group">
+        <legend>Личные данные</legend>
+
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" placeholder="Иван Иванов" minlength="2" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Электронная почта</label>
+          <input id="email" name="email" type="email" placeholder="mail@example.ru" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" pattern="\+7\s?\(?\d{3}\)?\s?\d{3}-?\d{2}-?\d{2}" required>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Ваше обращение</legend>
+
+        <div class="field">
+          <label for="subject">Тема обращения</label>
+          <input id="subject" name="subject" type="text" placeholder="Подбор квартиры в первом корпусе" required>
+        </div>
+
+        <div class="field">
+          <label for="category">Категория обращения</label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Выберите категорию</option>
+            <option value="question">Вопрос</option>
+            <option value="offer">Предложение</option>
+            <option value="claim">Жалоба</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Текст сообщения</label>
+          <textarea id="message" name="message" rows="5" placeholder="Опишите ситуацию подробнее" minlength="20" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="file">Прикрепить файл</label>
+          <input id="file" name="file" type="file" accept=".pdf,.jpg,.png">
+        </div>
+
+        <div class="field">
+          <span class="label">Оценка сервиса</span>
+          <div class="row">
+            <label class="inline"><input type="radio" name="score" value="5" checked> 5</label>
+            <label class="inline"><input type="radio" name="score" value="4"> 4</label>
+            <label class="inline"><input type="radio" name="score" value="3"> 3</label>
+            <label class="inline"><input type="radio" name="score" value="2"> 2</label>
+            <label class="inline"><input type="radio" name="score" value="1"> 1</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Способ связи</span>
+          <div class="row">
+            <label class="inline"><input type="radio" name="contact" value="email" checked> Почта</label>
+            <label class="inline"><input type="radio" name="contact" value="phone"> Телефон</label>
+            <label class="inline"><input type="radio" name="contact" value="messenger"> Мессенджер</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="inline check">
+            <input type="checkbox" name="agree" required>
+            Я принимаю <a href="#">условия обработки данных</a>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="inline check">
+            <input type="checkbox" name="subscribe" checked>
+            Подписаться на новости о новых корпусах
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn">Отправить</button>
+        <button type="reset" class="btn ghost">Очистить форму</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
